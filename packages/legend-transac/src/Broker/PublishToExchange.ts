@@ -34,15 +34,24 @@ export const publishEvent = async <T extends MicroserviceEvent>(
   const messageId = uuidv7();
 
   // Publish the main event to the matching exchange
-  channel.publish(exchange.Matching, ``, Buffer.from(JSON.stringify(msg)), {
-    headers: {
-      ...getEventObject(event),
-      // key para emitir eventos a todos los micros, todos los micros tienen el bind al exchange Matching
-      'all-micro': 'yes',
-      ...operationHeaders(),
-    },
-    messageId,
-    appId: publisherMicroservice,
+  await new Promise<void>((resolve, reject) => {
+    channel.publish(
+      exchange.Matching,
+      ``,
+      Buffer.from(JSON.stringify(msg)),
+      {
+        headers: {
+          ...getEventObject(event),
+          // key para emitir eventos a todos los micros, todos los micros tienen el bind al exchange Matching
+          'all-micro': 'yes',
+          ...operationHeaders(),
+        },
+        messageId,
+        appId: publisherMicroservice,
+        persistent: true,
+      },
+      (err) => (err ? reject(err as Error) : resolve()),
+    );
   });
 
   // Emit audit.published event (fire-and-forget - never fail the main flow)

@@ -122,7 +122,7 @@ abstract class ConsumeChannel {
     const nackDelay = delay ?? fibonacci(occurrence) * 1000;
 
     if (maxRetries && count > maxRetries) {
-      console.error(`MAX NACK RETRIES REACHED: ${maxRetries} - NACKING ${queueName} - ${msg.content.toString()}`);
+      console.error(`MAX NACK RETRIES REACHED: ${maxRetries} - NACKING ${queueName}`);
       // nada más que hacer, termina el proceso
       return { count: count, delay: nackDelay, occurrence };
     }
@@ -132,7 +132,6 @@ abstract class ConsumeChannel {
       const logData = {
         'x-death': msg.properties.headers['x-death'],
         queueName,
-        msg: msg.content.toString(),
         headers: msg.properties.headers,
       };
       console.warn('x-death length > 1 -> TIME TO REFACTOR', logData);

@@ -104,7 +104,10 @@ export class EventsConsumeChannel extends ConsumeChannel {
     // Call parent's nack implementation using the instance method
     const parentNack = super.nackWithDelay(delay, maxRetries);
 
-    // Emit audit.dead_letter event automatically
+    if (!(maxRetries && parentNack.count > maxRetries)) {
+      return parentNack;
+    }
+
     const timestamp = Date.now();
 
     withOperation(this.operationId, () =>
@@ -149,7 +152,10 @@ export class EventsConsumeChannel extends ConsumeChannel {
     // Call parent's nack implementation using the instance method
     const parentNack = super.nackWithFibonacciStrategy(maxOccurrence, maxRetries);
 
-    // Emit audit.dead_letter event automatically
+    if (!(maxRetries && parentNack.count > maxRetries)) {
+      return parentNack;
+    }
+
     const timestamp = Date.now();
 
     withOperation(this.operationId, () =>

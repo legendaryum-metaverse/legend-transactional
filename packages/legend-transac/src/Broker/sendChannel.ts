@@ -1,16 +1,16 @@
 import { getRabbitMQConn } from '../Connections';
-import { Channel } from 'amqplib';
+import { ConfirmChannel } from 'amqplib';
 
-let sendChannel: Channel | null = null;
+let sendChannel: ConfirmChannel | null = null;
 /**
  * Get the **_send_** channel for sending messages to a queue.
  *
- * @returns {Promise<Channel>} A promise that resolves to the **_send_** channel.
+ * @returns {Promise<ConfirmChannel>} A promise that resolves to the **_send_** channel.
  * @throws {Error} If there is an issue with creating the **_send_** channel or getting the RabbitMQ connection.
  */
-export const getSendChannel = async (): Promise<Channel> => {
+export const getSendChannel = async (): Promise<ConfirmChannel> => {
   if (sendChannel === null) {
-    sendChannel = await (await getRabbitMQConn()).createChannel();
+    sendChannel = await (await getRabbitMQConn()).createConfirmChannel();
   }
   return sendChannel;
 };
