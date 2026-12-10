@@ -20,9 +20,16 @@ export const sendToQueue =
     // (when `false`) that you should wait for the event `'drain'`
     // to fire before writing again. We're just doing the one write,
     // so we'll ignore it.
-    channel.sendToQueue(queueName, Buffer.from(JSON.stringify(payload)), {
-      persistent: true,
-      headers: operationHeaders(),
+    await new Promise<void>((resolve, reject) => {
+      channel.sendToQueue(
+        queueName,
+        Buffer.from(JSON.stringify(payload)),
+        {
+          persistent: true,
+          headers: operationHeaders(),
+        },
+        (err) => (err ? reject(err as Error) : resolve()),
+      );
     });
   };
 /**

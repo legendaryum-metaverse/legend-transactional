@@ -131,6 +131,7 @@ export interface EventPayload {
     email: string;
     username: string;
     userlastname: string;
+    createdAt?: string;
   };
   /**
    * Event to notify when a user is blocked (permanent emits only).
