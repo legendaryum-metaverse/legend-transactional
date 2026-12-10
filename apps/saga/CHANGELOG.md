@@ -1,5 +1,12 @@
 # saga
 
+## 0.0.140
+
+### Patch Changes
+
+- Updated dependencies [7b062fc]
+  - @legend-libs/transactional@4.2.1
+
 ## 0.0.139
 
 ### Patch Changes
