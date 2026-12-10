@@ -1,5 +1,12 @@
 # micro-image
 
+## 0.0.142
+
+### Patch Changes
+
+- Updated dependencies [7b062fc]
+  - @legend-libs/transactional@4.2.1
+
 ## 0.0.141
 
 ### Patch Changes
